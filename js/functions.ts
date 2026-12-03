@@ -459,15 +459,15 @@ export function validateMove(table: Api<any>, from: number[], to: number) {
 	let columns = table.columns().count();
 
 	// Sanity and bound checking
-	if (from[0] < to && to < from[from.length]) {
+	if (from[0] < to && to < from[from.length - 1]) {
 		return false;
 	}
 
-	if (from[0] < 0 && from[from.length - 1] > columns) {
+	if (from[0] < 0 || from[from.length - 1] > columns) {
 		return false;
 	}
 
-	if (to < 0 && to > columns) {
+	if (to < 0 || to > columns) {
 		return false;
 	}
 
