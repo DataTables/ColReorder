@@ -261,12 +261,21 @@ export function move(dt: Api, from: number[], to: number): void {
 		}
 	});
 
-	// And then delete the transposed ones
+	// Then spin over the fixed search terms and remove the transposed terms
 	util.object.each(settings.searchesFixed, (key, fixed) => {
 		if (key.includes('-transposed')) {
-			let first = fixed[Object.keys(fixed)[0]];
+			let keys = Object.keys(fixed);
 
-			settings.searchesFixed[first.columns.join(',')] = fixed;
+			// Use the first search term to get the new columns to apply this
+			// term to. If it doesn't exist, then the object is empty and it
+			// don't matter if the key isn't right - there are no search terms
+			// and it will be ignored, which is valid for DT core.
+			if (keys.length) {
+				let first = fixed[keys[0]];
+
+				settings.searchesFixed[first.columns.join(',')] = fixed;
+			}
+
 			delete settings.searchesFixed[key];
 		}
 	});
