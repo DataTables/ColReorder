@@ -106,11 +106,9 @@ interface ApiColReorderMethods<T> extends Omit<Api<T>, 'order'> {
 	 *
 	 * @param from Column index to move.
 	 * @param to New index to move the column to.
-	 * @param drop Indicate that this is the final move. Set this to false if you are performing multiple moves
-	 * @param invalidate Invalidate the row data. As with drop it can be useful to set this to false if performing multiple moves. Otherwise allow it to default which will ensure that the table's data is fully insync with the column order.
 	 * @returns Unmodified API instance.
 	 */
-	move(from: number, to: number, drop: boolean, invalidate: boolean): Api<T>;
+	move(from: number, to: number): Api<T>;
 
 	/**
 	 * Get the current column order.
