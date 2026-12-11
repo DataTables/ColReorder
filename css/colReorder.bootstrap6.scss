@@ -1,0 +1,7 @@
+@use 'defaults.scss';
+@use 'common.scss';
+
+:root {
+	--dtcr-insert_color: var(--bs-primary-base);
+	--dtcr-cloned_background: var(--bs-secondary-base);
+}

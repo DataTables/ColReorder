@@ -1,0 +1,27 @@
+body.dtcr-dragging {
+	overflow-x: hidden;
+}
+
+// Floating table, dragged with the mouse
+table.dtcr-cloned.dataTable {
+	position: absolute !important;
+	background-color: var(--dtcr-cloned_background);
+	z-index: 202;
+	border-radius: 4px;
+}
+
+table.dataTable tbody {
+	tr {
+		td.dtcr-moving {
+			background-color: rgba(127, 127, 127, 0.15);
+		}
+
+		td.dtcr-moving-first {
+			border-left: 1px solid var(--dtcr-insert_color);
+		}
+
+		td.dtcr-moving-last {
+			border-right: 1px solid var(--dtcr-insert_color);
+		}
+	}
+}

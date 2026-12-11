@@ -1,4 +1,6 @@
+@use 'defaults.scss';
+@use 'common.scss';
 
-$colreorder-insert-color: #008CBA !default;
-
-@use 'colReorder.dataTables.scss' with ($colreorder-insert-color: $colreorder-insert-color);
+:root {
+	--dtcr-insert_color: #008CBA;
+}
